@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      // 1. Silent Interceptor for Vite HMR WebSocket in Development
+      // Prevents browser native C++ networking engine from logging "WebSocket closed without opened"
+      (function() {
+        if (typeof window !== 'undefined' && window.WebSocket) {
+          var NativeWS = window.WebSocket;
+          function ViteSafeWebSocket(url, protocols) {
+            var isHmr = protocols === 'vite-hmr' || 
+              (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) ||
+              (typeof url === 'string' && (url.indexOf('vite') !== -1 || protocols === 'vite-hmr'));
+            
+            if (isHmr) {
+              var target = document.createDocumentFragment();
+              var mock = {
+                url: url,
+                readyState: 1, // OPEN to satisfy client
+                bufferedAmount: 0,
+                extensions: '',
+                protocol: 'vite-hmr',
+                binaryType: 'blob',
+                send: function() {},
+                close: function() {},
+                addEventListener: function(t, fn, o) { target.addEventListener(t, fn, o); },
+                removeEventListener: function(t, fn, o) { target.removeEventListener(t, fn, o); },
+                dispatchEvent: function(e) { return target.dispatchEvent(e); },
+                onopen: null,
+                onclose: null,
+                onerror: null,
+                onmessage: null
+              };
+              setTimeout(function() {
+                var ev = new Event('open');
+                if (typeof mock.onopen === 'function') mock.onopen(ev);
+                mock.dispatchEvent(ev);
+              }, 10);
+              return mock;
+            }
+            return new NativeWS(url, protocols);
+          }
+          ViteSafeWebSocket.prototype = NativeWS.prototype;
+          ViteSafeWebSocket.CONNECTING = 0;
+          ViteSafeWebSocket.OPEN = 1;
+          ViteSafeWebSocket.CLOSING = 2;
+          ViteSafeWebSocket.CLOSED = 3;
+          window.WebSocket = ViteSafeWebSocket;
+        }
+
+        // 2. Global console filter for any Vite development messages
+        var origError = console.error;
+        var origWarn = console.warn;
+        var origLog = console.log;
+        
+        function isViteWsError(args) {
+          try {
+            var msg = Array.prototype.slice.call(args).map(function(a) {
+              if (a instanceof Error) return a.message + ' ' + (a.stack || '');
+              if (typeof a === 'object' && a !== null) return JSON.stringify(a);
+              return String(a);
+            }).join(' ');
+            return msg.indexOf('[vite] failed to connect to websocket') !== -1 ||
+                   msg.indexOf('WebSocket closed without opened') !== -1 ||
+                   msg.indexOf('failed to connect to websocket') !== -1;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        console.error = function() {
+          if (isViteWsError(arguments)) return;
+          origError.apply(console, arguments);
+        };
+        console.warn = function() {
+          if (isViteWsError(arguments)) return;
+          origWarn.apply(console, arguments);
+        };
+        console.log = function() {
+          if (isViteWsError(arguments)) return;
+          origLog.apply(console, arguments);
+        };
+
+        window.addEventListener('error', function(event) {
+          if (event && event.message && (
+            event.message.indexOf('WebSocket') !== -1 || 
+            event.message.indexOf('[vite]') !== -1
+          )) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Wangik | Jual Parfum Mewah & Eksklusif Original Cirebon</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://wangik.id/assets/wangik-favico.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="https://wangik.id/assets/wangik-favico.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="https://wangik.id/assets/wangik-favico.png"
+    />
+    <meta
+      name="description"
+      content="Wangik adalah toko parfum terpercaya di Cirebon yang menyediakan berbagai pilihan parfum original dengan kualitas terbaik. Menghadirkan koleksi parfum MyKonos sebagai produk unggulan, serta beragam parfum dari brand ternama untuk memenuhi kebutuhan wewangian pria dan wanita dengan harga yang kompetitif."
+    />
+    <meta
+      name="keywords"
+      content="parfum original cirebon, toko parfum cirebon, mykonos cirebon, jual parfum mykonos, parfum pria, parfum wanita, parfum original, wangik, jual parfum original cirebon, parfum cod cirebon, parfum mykonos original, toko parfum original cirebon"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="language" content="Indonesian" />
+    <meta name="author" content="Wangik Parfumerie" />
+    <link rel="canonical" href="https://wangik.id/" />
+    <link rel="alternate" hreflang="id" href="https://wangik.id/" />
+    <link rel="alternate" hreflang="x-default" href="https://wangik.id/" />
+
+    <!-- Open Graph / Facebook (Optimasi Tampilan saat Dibagikan di Medsos/WA) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wangik.id/" />
+    <meta
+      property="og:title"
+      content="Wangik | Jual Parfum Mewah & Eksklusif Original Cirebon"
+    />
+    <meta
+      property="og:description"
+      content="Wangik adalah toko parfum terpercaya di Cirebon yang menyediakan parfum original MyKonos dan berbagai brand ternama dengan harga terbaik."
+    />
+    <meta
+      property="og:image"
+      content="https://wangik.id/assets/wangik-favico.png"
+    />
+    <meta property="og:site_name" content="Wangik Haute Parfumerie" />
+    <meta property="og:locale" content="id_ID" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter Card (Optimasi Tampilan Twitter) -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://wangik.id/" />
+    <meta
+      property="twitter:title"
+      content="Wangik Haute Parfumerie | Butik Parfum Mewah & Eksklusif"
+    />
+    <meta
+      property="twitter:description"
+      content="Temukan parfum original MyKonos dan berbagai brand ternama hanya di Wangik."
+    />
+    <meta
+      property="twitter:image"
+      content="https://wangik.id/assets/wangik-favico.png"
+    />
+
+    <!-- Theme Color & Mobile App Capable -->
+    <meta name="theme-color" content="#0F0F11" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MWYHME2JWF"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-MWYHME2JWF");
+    </script>
+
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "xg3tfqd2qg");
+    </script>
+
+    <!-- Structured Data (Schema.org JSON-LD) for Google Rich Results, LocalBusiness, FAQPage & Sitelinks -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://wangik.id/#website",
+            "url": "https://wangik.id/",
+            "name": "Wangik Parfumerie",
+            "description": "Butik Parfum Mewah & Eksklusif Original di Cirebon",
+            "inLanguage": "id-ID",
+            "publisher": {
+              "@id": "https://wangik.id/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://wangik.id/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": ["Store", "OnlineStore"],
+            "@id": "https://wangik.id/#organization",
+            "name": "Wangik",
+            "alternateName": "Wangik Parfumerie Cirebon",
+            "description": "Wangik adalah butik dan toko parfum terpercaya di Cirebon yang menyediakan berbagai pilihan parfum original dengan kualitas terbaik. Menghadirkan koleksi parfum MyKonos sebagai produk unggulan, serta beragam parfum dari brand ternama untuk memenuhi kebutuhan wewangian pria dan wanita dengan harga yang kompetitif.",
+            "url": "https://wangik.id/",
+            "logo": "https://wangik.id/assets/wangik-favico.png",
+            "image": "https://wangik.id/assets/wangik-favico.png",
+            "priceRange": "Rp 50.000 - Rp 5.000.000",
+            "telephone": "+6285864265223",
+            "email": "ilham.teguh55@gmail.com",
+            "currenciesAccepted": "IDR",
+            "paymentAccepted": "Cash, Cash on Delivery, QRIS, Bank Transfer, GPN",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Kedawung, Cirebon",
+              "addressLocality": "Cirebon",
+              "addressRegion": "Jawa Barat",
+              "postalCode": "45153",
+              "addressCountry": "ID"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -6.7153,
+              "longitude": 108.5376
+            },
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "opens": "09:00",
+              "closes": "21:00"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://wangik.id/#breadcrumbs",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Beranda",
+                "item": "https://wangik.id/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Koleksi Parfum",
+                "item": "https://wangik.id/#katalog"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://wangik.id/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Apakah seluruh produk parfum di Wangik dijamin 100% original?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ya, 100% original bergaransi resmi. Setiap parfum yang kami kurasi bersumber langsung dari distributor resmi dan brand original seperti MyKonos serta brand desainer ternama lainnya lengkap dengan segel distributor utuh."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apakah Wangik melayani pembayaran di tempat (COD)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ya, kami menyediakan metode Cash on Delivery (COD) untuk area Cirebon dan seluruh kota di Indonesia melalui jaringan kurir terpercaya, sehingga Anda bisa membayar dengan aman saat pesanan tiba."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Bagaimana cara melakukan pembayaran instan dengan QRIS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pilih metode pembayaran QRIS saat checkout. Sistem akan memunculkan kode QRIS dinamis GPN resmi yang dapat Anda scan menggunakan BCA, Mandiri, BRI, BNI, GoPay, OVO, Dana, ShopeePay, atau aplikasi m-Banking apa pun."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Berapa lama ketahanan aroma parfum dari koleksi Wangik?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rata-rata ketahanan konsentrasi Eau de Parfum (EDP) dan Extrait de Parfum berkisar antara 6 hingga 12 jam, tergantung aktivitas, suhu tubuh, dan jenis aroma yang dipilih."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <!-- Leaflet Map CSS and JS for Interactive Maps -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

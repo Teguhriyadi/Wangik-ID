@@ -1,0 +1,6 @@
+{
+  "name": "Wangik",
+  "description": "Platform Jual Beli Parfum Mewah & Eksklusif dengan Dashboard Admin Lengkap.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

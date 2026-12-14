@@ -44,10 +44,10 @@ export default function ReportsTab() {
       o.courierName || '-',
       o.trackingNumber || '-'
     ]);
-    
+
     const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.map(val => `"${String(val).replace(/"/g, '""')}"`).join(',')).join('\n');
     downloadFile(csvContent, `Laporan_Pesanan_Wangik_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
-    
+
     setExportSuccessMessage('Laporan Pesanan berhasil diexport ke format Excel (.csv)!');
     setTimeout(() => setExportSuccessMessage(null), 4000);
   };
@@ -67,7 +67,7 @@ export default function ReportsTab() {
     ]);
     const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.map(val => `"${String(val).replace(/"/g, '""')}"`).join(',')).join('\n');
     downloadFile(csvContent, `Laporan_Stok_Wangik_${new Date().toISOString().split('T')[0]}.csv`, 'text/csv;charset=utf-8;');
-    
+
     setExportSuccessMessage('Laporan Inventori Stok berhasil diexport ke format Excel (.csv)!');
     setTimeout(() => setExportSuccessMessage(null), 4000);
   };
@@ -108,7 +108,7 @@ export default function ReportsTab() {
 
       {/* Interactive Report Export Cards (Bento-Grid layout) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
+
         {/* Excel Export Order Card */}
         <div className="border border-neutral-200 p-6 bg-white flex flex-col justify-between hover:border-luxury-gold/40 hover:shadow-xs transition-all">
           <div className="space-y-2">
@@ -188,7 +188,7 @@ export default function ReportsTab() {
         <div className="p-6 md:p-12 font-serif max-w-4xl mx-auto overflow-y-auto max-h-[480px] bg-neutral-50 border-y border-neutral-200 print:bg-white print:max-h-full print:border-none print:p-0">
           {/* Ledger Body */}
           <div className="bg-white p-8 md:p-12 border border-neutral-300 shadow-sm print:shadow-none print:border-none space-y-8 font-sans">
-            
+
             {/* Brand Header */}
             <div className="flex justify-between items-start border-b-2 border-luxury-charcoal pb-6">
               <div>
@@ -267,8 +267,7 @@ export default function ReportsTab() {
             {/* Ledger Signature Block */}
             <div className="pt-10 flex justify-between text-xs text-neutral-400">
               <div>
-                <span>Sertifikasi Keaslian Terjamin & Seluruh Produk Orisinal 100%</span>
-                <p className="text-[9.5px] mt-1 leading-relaxed font-sans">Laporan ini dibuat otomatis oleh Wangik Workspace dan sah secara digital.</p>
+                <p className="text-[9.5px] leading-relaxed font-sans">Laporan ini dibuat otomatis oleh Wangik Workspace dan sah secara digital.</p>
               </div>
               <div className="text-right font-sans">
                 <span className="block border-b border-neutral-300 pb-12 w-40 ml-auto" />

@@ -23,7 +23,7 @@ import {
   useSettingsStore,
   useUIStore,
 } from './store';
-import { Wind, SlidersHorizontal, ArrowUpDown, ShieldCheck, Heart, Info, MapPin, Instagram, Facebook, ShoppingBag, Check, Truck, Clock, ArrowLeft, ArrowRight, Star, ChevronDown, HelpCircle, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Wind, SlidersHorizontal, ArrowUpDown, ShieldCheck, Heart, MapPin, Instagram, Facebook, ShoppingBag, Check, Truck, Clock, ArrowLeft, ArrowRight, Star, ChevronDown, HelpCircle, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Swal from 'sweetalert2';
 
@@ -40,8 +40,8 @@ function FAQItem({ faq }: { faq: Faq; key?: any }) {
           <HelpCircle className="w-4 h-4 text-luxury-gold shrink-0" />
           {faq.question}
         </span>
-        <ChevronDown 
-          className={`w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-luxury-gold' : ''}`} 
+        <ChevronDown
+          className={`w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-luxury-gold' : ''}`}
         />
       </button>
       <AnimatePresence initial={false}>
@@ -392,7 +392,7 @@ export default function App() {
 
     if (detailPerfume) {
       document.title = `${detailPerfume.name} by ${detailPerfume.brand} | Wangik`;
-      
+
       // Update meta description tag dynamically for Google and other indexers
       const metaDescription = document.querySelector('meta[name="description"]');
       if (metaDescription) {
@@ -528,20 +528,20 @@ export default function App() {
   // Get items purchased in the past for quick reordering
   const getRepurchaseItems = () => {
     if (!user || !orders || !perfumes) return [];
-    
+
     const customerEmail = user.email.toLowerCase();
     const userOrders = orders.filter(
       (order) => order.customerEmail.toLowerCase() === customerEmail && order.status !== 'Dibatalkan'
     );
-    
+
     const items: { perfume: Perfume; selectedSize: string; lastOrdered: string }[] = [];
     const seenKeys = new Set<string>(); // "perfumeId-size" to avoid duplicate recommendations
-    
+
     // Sort orders by date descending to get the most recent purchases first
     const sortedOrders = [...userOrders].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
-    
+
     for (const order of sortedOrders) {
       for (const item of order.items) {
         const perfume = perfumes.find(p => p.id === item.perfumeId);
@@ -558,7 +558,7 @@ export default function App() {
         }
       }
     }
-    
+
     return items;
   };
 
@@ -636,7 +636,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-luxury-cream w-full max-w-full overflow-x-hidden">
-      
+
       {/* Header element */}
       <Header
         user={user}
@@ -730,10 +730,10 @@ export default function App() {
           })} />
 
           {/* Best Selling Products Section (Sering Laris Dibeli) */}
-          <BestSellers 
-            perfumes={perfumes} 
-            onViewDetail={handleSelectPerfume} 
-            onAddToCart={(p, sz) => addToCart(p, sz)} 
+          <BestSellers
+            perfumes={perfumes}
+            onViewDetail={handleSelectPerfume}
+            onAddToCart={(p, sz) => addToCart(p, sz)}
           />
 
           {/* Section: Beli Lagi (Sesuaikan saja bahasa nya) */}
@@ -766,7 +766,7 @@ export default function App() {
 
                 {/* MOBILE VIEW: Swipeable pages of 2 items each with pagination */}
                 <div className="block sm:hidden">
-                  <div 
+                  <div
                     ref={repScrollRef}
                     onScroll={handleRepScroll}
                     className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar space-x-4"
@@ -774,12 +774,12 @@ export default function App() {
                     {Array.from({ length: repTotalPages }).map((_, pageIdx) => {
                       const pageItems = repurchaseItems.slice(pageIdx * 2, pageIdx * 2 + 2);
                       return (
-                        <div 
+                        <div
                           key={`rep-page-${pageIdx}`}
                           className="w-full flex-shrink-0 snap-start grid grid-cols-2 gap-3"
                         >
                           {pageItems.map(({ perfume, selectedSize }) => (
-                            <div 
+                            <div
                               key={`rep-mob-${perfume.id}-${selectedSize}`}
                               className="group relative bg-white border border-neutral-150 p-3 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
                             >
@@ -854,8 +854,8 @@ export default function App() {
                               key={`rep-dot-${idx}`}
                               onClick={() => scrollToRepPage(idx)}
                               className={`h-1 transition-all duration-300 ${
-                                idx === repActivePage 
-                                  ? 'w-5 bg-luxury-gold' 
+                                idx === repActivePage
+                                  ? 'w-5 bg-luxury-gold'
                                   : 'w-2 bg-neutral-200 hover:bg-neutral-300'
                               }`}
                               aria-label={`Ke Halaman ${idx + 1}`}
@@ -879,7 +879,7 @@ export default function App() {
                 {/* DESKTOP VIEW: Grid */}
                 <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {repurchaseItems.map(({ perfume, selectedSize }) => (
-                    <div 
+                    <div
                       key={`rep-dt-${perfume.id}-${selectedSize}`}
                       className="group relative bg-white border border-neutral-150 p-4 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
                     >
@@ -932,16 +932,16 @@ export default function App() {
           })()}
 
           {/* Core Perfume Shop catalog */}
-          <motion.section 
-            id="shop-catalog" 
-            ref={shopSectionRef} 
+          <motion.section
+            id="shop-catalog"
+            ref={shopSectionRef}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
             className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
           >
-            
+
             {/* Scent Categories Header */}
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="font-serif text-3xl font-bold text-luxury-charcoal block">Koleksi Parfum Pilihan</span>
@@ -952,7 +952,7 @@ export default function App() {
 
             {/* Filter and sorting system menu */}
             <div className="border border-neutral-100 bg-white p-4 sm:p-6 mb-10 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-              
+
               {/* Left filters: Category, Aroma & Gender */}
               <div className="space-y-3 flex-1 min-w-0">
                 {/* Scent category filters */}
@@ -1093,7 +1093,7 @@ export default function App() {
                 <>
                   {/* MOBILE VIEW: Swipeable 4 items per page (2x2 grid) with pagination */}
                   <div className="block sm:hidden">
-                    <div 
+                    <div
                       ref={catalogScrollRef}
                       onScroll={handleCatalogScroll}
                       className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar space-x-4"
@@ -1101,7 +1101,7 @@ export default function App() {
                       {Array.from({ length: catalogTotalPages }).map((_, pageIdx) => {
                         const pageItems = shopPerfumes.slice(pageIdx * 4, pageIdx * 4 + 4);
                         return (
-                          <div 
+                          <div
                             key={`catalog-page-${pageIdx}`}
                             className="w-full flex-shrink-0 snap-start grid grid-cols-2 gap-3"
                           >
@@ -1141,8 +1141,8 @@ export default function App() {
                                 key={`catalog-dot-${idx}`}
                                 onClick={() => scrollToCatalogPage(idx)}
                                 className={`h-1 transition-all duration-300 ${
-                                  idx === catalogActivePage 
-                                    ? 'w-5 bg-luxury-gold' 
+                                  idx === catalogActivePage
+                                    ? 'w-5 bg-luxury-gold'
                                     : 'w-2 bg-neutral-200 hover:bg-neutral-300'
                                 }`}
                                 aria-label={`Ke Halaman ${idx + 1}`}
@@ -1181,7 +1181,7 @@ export default function App() {
 
           {/* Elegant customer review section */}
           {allReviewsToShow.length > 0 && (
-            <motion.section 
+            <motion.section
               id="apa-kata-konsumen"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1192,7 +1192,7 @@ export default function App() {
               <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
                 <span className="block text-[10px] uppercase tracking-widest text-luxury-gold font-bold mb-2">APA KATA KONSUMEN</span>
                 <h2 className="font-serif text-3xl font-bold text-luxury-charcoal mb-8">Kisah Keharuman Wangik</h2>
-                
+
                 {/* Slider Container */}
                 <div className="relative bg-white border border-luxury-gold/15 p-8 md:p-12 min-h-[220px] flex flex-col justify-between shadow-xs">
                   <AnimatePresence mode="wait">
@@ -1217,8 +1217,8 @@ export default function App() {
                       {/* Comment */}
                       <p className="text-xs sm:text-sm md:text-base text-neutral-600 italic leading-relaxed font-serif px-4 md:px-8">
                         {allReviewsToShow[currentReviewIndex]?.comment ? (
-                          allReviewsToShow[currentReviewIndex].comment.startsWith('"') 
-                            ? allReviewsToShow[currentReviewIndex].comment 
+                          allReviewsToShow[currentReviewIndex].comment.startsWith('"')
+                            ? allReviewsToShow[currentReviewIndex].comment
                             : `"${allReviewsToShow[currentReviewIndex].comment}"`
                         ) : '""'}
                       </p>
@@ -1279,7 +1279,7 @@ export default function App() {
 
           {/* FAQ Accordion Section */}
           {faqs && faqs.length > 0 && (
-            <motion.section 
+            <motion.section
               id="faq-section"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1302,7 +1302,7 @@ export default function App() {
           )}
 
           {/* Luxury Curated About Section */}
-          <motion.section 
+          <motion.section
             id="cerita-butik"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1334,12 +1334,8 @@ export default function App() {
       {/* Footer Element */}
       {isAdminView ? (
         <footer className="bg-luxury-charcoal text-neutral-400 py-8 border-t border-neutral-800 font-sans">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500">
+          <div className="max-w-7xl mx-auto px-6 flex items-center justify-center text-[11px] text-neutral-500">
             <span>&copy; {new Date().getFullYear()} Wangik. All Rights Reserved.</span>
-            <span className="flex items-center gap-1.5 mt-2 sm:mt-0">
-              <Info className="w-3.5 h-3.5 text-luxury-gold" />
-              Sertifikasi Keaslian Terjamin & Seluruh Produk Orisinal 100%
-            </span>
           </div>
         </footer>
       ) : (
@@ -1399,7 +1395,7 @@ export default function App() {
               <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4 font-sans">Official Store & Sosial</h4>
               <div className="space-y-4">
                 <p className="text-xs text-neutral-400 leading-relaxed">Temukan toko resmi kami di marketplace terkemuka atau hubungi layanan kami.</p>
-                
+
                 {/* Marketplace buttons */}
                 <div className="flex flex-col gap-2 pt-1">
                   <a href="https://shopee.co.id" target="_blank" rel="noreferrer" className="flex items-center gap-2.5 px-3 py-2 bg-neutral-800/50 hover:bg-orange-500/10 hover:text-orange-400 border border-neutral-700/40 hover:border-orange-500/30 transition-all text-xs text-neutral-300">
@@ -1424,15 +1420,15 @@ export default function App() {
                   <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-2.5 rounded-sm bg-neutral-800 hover:bg-blue-600/20 hover:text-blue-400 border border-neutral-700/40 transition-all text-neutral-300" title="Facebook">
                     <Facebook className="w-4 h-4" />
                   </a>
-                  <a 
+                  <a
                     href={(() => {
                       const raw = (shopSettings.phone || "+62 858-6426-5223").replace(/[^0-9]/g, '');
                       const num = raw.startsWith('0') ? '62' + raw.slice(1) : raw;
                       return `https://wa.me/${num}?text=Halo%20Admin%20Wangik,%20saya%20ingin%20bertanya%20seputar%20produk%20dan%20layanan.`;
-                    })()} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="p-2.5 rounded-sm bg-neutral-800 hover:bg-emerald-600/20 hover:text-emerald-400 border border-neutral-700/40 transition-all text-neutral-300 flex items-center justify-center" 
+                    })()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2.5 rounded-sm bg-neutral-800 hover:bg-emerald-600/20 hover:text-emerald-400 border border-neutral-700/40 transition-all text-neutral-300 flex items-center justify-center"
                     title="WhatsApp Admin Wangik"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -1487,19 +1483,15 @@ export default function App() {
             </div>
           </div>
 
-          <div className="border-t border-neutral-800 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500">
+          <div className="border-t border-neutral-800 mt-12 pt-6 flex items-center justify-center text-[11px] text-neutral-500">
             <span>&copy; {new Date().getFullYear()} Wangik. All Rights Reserved.</span>
-            <span className="flex items-center gap-1.5 mt-2 sm:mt-0">
-              <Info className="w-3.5 h-3.5 text-luxury-gold" />
-              Sertifikasi Keaslian Terjamin & Seluruh Produk Orisinal 100%
-            </span>
           </div>
         </div>
       </footer>
       )}
 
       {/* ==================== GLOBAL MODALS ==================== */}
-      
+
       {/* 1. Auth Login / Register Modal */}
       <AuthModal
         isOpen={authOpen}
@@ -1601,7 +1593,7 @@ export default function App() {
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-luxury-charcoal leading-tight">
                 {justPaidOrder.paymentMethod.includes('COD') ? 'Pesanan COD Anda Telah Terkonfirmasi!' : 'Terima Kasih Atas Pembayaran Anda!'}
               </h3>
-              
+
               <div className="mt-4 bg-white border border-neutral-100 p-4 rounded-none text-left space-y-3.5 shadow-xs">
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-neutral-400 font-sans">KODE PESANAN</span>
